@@ -1,5 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "git": { "deploymentEnabled": false }
+  "git": { "deploymentEnabled": false },
+  "headers": [
+    {
+      "source": "/(.*)\\.(mp4|jpg|webp)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }]
+    }
+  ]
 }
