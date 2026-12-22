@@ -104,11 +104,6 @@ const io = new IntersectionObserver(l => l.forEach(({ target: v, isIntersecting:
 }), { threshold: [0, .3] });
 vids.forEach(v => { if (v !== src && !(matchMedia('(min-width:900px) and (hover:hover)').matches && v.closest('#skills'))) io.observe(v); });
 new IntersectionObserver(([e]) => { if (e.isIntersecting && !calm) src.play().catch(() => {}); else src.pause(); }).observe(stage);
-// start fetching a project's video about one screen before it is reached
-const near = new IntersectionObserver(l => l.forEach(({ target, isIntersecting: on }) => {
-  if (!on) return; near.unobserve(target); $$('figure video', target).forEach(v => { v.preload = 'auto'; });
-}), { rootMargin: '100% 0px' });
-if (!navigator.connection?.saveData) for (const e of [$('#gym'), $('#work')]) near.observe(e);
 const loud = (v, at) => { vids.forEach(o => o !== v && quiet(o)); v.muted = false; v.currentTime = at; v.play().then(() => { v.parentElement.querySelector('.snd').textContent = 'Mute'; }).catch(() => quiet(v)); };
 $$('.snd').forEach(b => b.addEventListener('click', () => { const v = b.parentElement.querySelector('video'); !v.muted && !v.paused ? quiet(v) : loud(v, 0); }));
 
