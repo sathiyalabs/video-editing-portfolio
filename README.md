@@ -8,4 +8,6 @@ Plain HTML, CSS and JavaScript with no libraries. The moving background is a Web
 - `site.js`: background, scroll motion, video controls and timeline
 - `me.js`: name, story, numbers and links
 
+The first project (`#gym`) plays its story while you scroll: each year is crossed out until the last one stays. Its "Jump to a moment" buttons read their start times from `data-at` in `index.html`.
+
 Videos and pictures are not in this repo. The page needs them in this same folder to show the work.
