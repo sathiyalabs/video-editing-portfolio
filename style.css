@@ -145,7 +145,7 @@ html:not(.m) .prop,html:not(.m) .year{display:none}html:not(.m) body{overflow-x:
 /* motion layout: only when script runs and the viewer allows motion */
 .m .who{height:190vh}.m .layers{height:300vh}
 .m .stick{position:sticky;top:0;height:100vh;overflow:hidden;overflow:clip}
-@media(min-width:900px){.m .gym{height:340vh}.m .work{height:640vh}.m .work .stick{display:block;place-items:normal;padding:0}.m .track{display:flex;justify-self:start;width:400vw;height:100%;will-change:transform}.m .panel{flex:0 0 100vw;height:100%}}
+@media(min-width:900px){.m .gym{height:340vh}.m .work{height:calc(180vh*var(--n,2) - 80vh)}.m .work .stick{display:block;place-items:normal;padding:0}.m .track{display:flex;justify-self:start;width:calc(100vw*var(--n,2));height:100%;will-change:transform}.m .panel{flex:0 0 100vw;height:100%}}
 @media(max-width:899px){
  body{font-size:17px}
  .hero{grid-template-columns:minmax(0,1fr);gap:30px;padding:44px 20px 130px}

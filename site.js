@@ -33,8 +33,10 @@ if (me.email) $('#hint').textContent = 'Fill in your answers and send them to ' 
 const talk = me.links.find(([t]) => t === 'LinkedIn');
 if (talk) { $('#msg').href = talk[1]; $('#msg').hidden = false; if (!me.email) $('#hint').textContent = 'Fill in your answers and send them to me in a message.'; }
 
+// fan edits wait in <template> tags, so nothing in them loads unless they are switched on
+if (me.fanEdits) $$('template.fan').forEach(t => t.replaceWith(t.content));
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
-const ids = Object.keys(SCENES), els = ids.map(k => $(`[data-scene=${k}]`));
+const ids = Object.keys(SCENES).filter(k => $(`[data-scene=${k}]`)), els = ids.map(k => $(`[data-scene=${k}]`));
 
 // ---- flowing ink background -------------------------------------------------
 const ink = $('#ink'), gl = ink.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
@@ -75,10 +77,11 @@ const waves = $$('.wave').map(h => ({ h, on: false, g: h.id === 'name' ? .35 : 1
 $('#blocks').innerHTML = '<i></i>'.repeat(6);
 $('#bars').innerHTML = '<i></i>'.repeat(22);
 $('#globe g').innerHTML = [-150, -100, -50, 0, 50, 100, 150].map(y => { const w = Math.sqrt(196 * 196 - y * y); return `<path d="M${-w} ${y}H${w}"/>`; }).join('') + '<ellipse ry="196"/>'.repeat(6);
-const blocks = $$('#blocks i'), bars = $$('#bars i'), mer = $$('#globe ellipse'), route = $('#route'), plane = $('#plane'), len = route.getTotalLength();
-route.style.strokeDasharray = len;
+const blocks = $$('#blocks i'), bars = $$('#bars i'), mer = $$('#globe ellipse'), route = $('#route'), plane = $('#plane'), len = route ? route.getTotalLength() : 0;
+if (route) route.style.strokeDasharray = len;
 const layers = $$('.ly'), names = $$('#names li'), deck = $('#deck'), track = $('.track'), gymFig = $('.gym figure'), gymTxt = $('.gym .txt'), gymCuts = $('.cuts'), years = $$('.year>b'), roll = $('#roll'), marks = $$('#roll i').map(e => $$('path', e));
-const panels = $$('.panel').map(e => ({ e, fig: $('figure', e), txt: $('.txt', e) }));
+const panels = $$('.panel').map(e => ({ e, fig: $('figure', e), txt: $('.txt', e), id: e.dataset.scene })), PN = panels.length;
+document.documentElement.style.setProperty('--n', PN);
 
 // ---- before and after wipe --------------------------------------------------
 const src = $('#wipe-src'), cv = $('#wipe'), cx = cv.getContext('2d'), stage = $('#stage'), edge = $('.edge'), range = $('#wipe-in');
@@ -140,9 +143,9 @@ function measure() {
   const d = Math.min(1, 680 / Math.max(W, H)); ink.width = W * d; ink.height = H * d; if (gl) gl.viewport(0, 0, ink.width, ink.height);
   for (const k of ['who', 'gym', 'work', 'layers', 'do']) { const e = $('#' + k); box[k] = { y: docTop(e), h: e.offsetHeight }; }
   const run = box.work.h - H;
-  tops = els.map((e, i) => wide && i >= P0 && i < P0 + 4 ? box.work.y + run * (i - P0) / 3 : docTop(e));
+  tops = els.map((e, i) => wide && i >= P0 && i < P0 + PN ? box.work.y + run * (i - P0) / (PN - 1) : docTop(e));
   // colour turns over when the next scene is halfway in
-  const cut = tops.map((y, i) => i === 0 ? 0 : wide && i > P0 && i < P0 + 4 ? y - run / 6 : y - H * .5), end = [...cut.slice(1), maxY];
+  const cut = tops.map((y, i) => i === 0 ? 0 : wide && i > P0 && i < P0 + PN ? y - run / (PN - 1) / 2 : y - H * .5), end = [...cut.slice(1), maxY];
   box.cut = cut; box.end = end; links.forEach((a, i) => a.style.flex = `${Math.max(1, end[i] - cut[i])} 1 0`);
   box.clip = links.map(a => [a.offsetLeft, a.offsetWidth]);
   waves.forEach(o => { o.top = docTop(o.h); o.bot = o.top + o.h.offsetHeight; });
@@ -242,16 +245,16 @@ function frame(now) {
     } else if (gymFig.style.transform) { [gymFig, gymTxt, gymCuts, ...years].forEach(e => { e.style.transform = e.style.opacity = e.style.visibility = ''; }); } } }
 
   { const b = box.work; let at = 0;
-    if (wide) { const u = clamp((y - b.y) / (b.h - H)) * 3, i = Math.min(2, Math.floor(u)); at = i + smooth(u - i, .16, .84); track.style.transform = `translate3d(${-at * 100}vw,0,0)`; }
-    if (y > b.y - H && y < b.y + b.h) panels.forEach(({ e, fig, txt }, i) => {
+    if (wide) { const u = clamp((y - b.y) / (b.h - H)) * (PN - 1), i = Math.min(PN - 2, Math.floor(u)); at = i + smooth(u - i, .16, .84); track.style.transform = `translate3d(${-at * 100}vw,0,0)`; }
+    if (y > b.y - H && y < b.y + b.h) panels.forEach(({ fig, txt, id }, i) => {
       const lead = (y - b.y) / H, d = wide ? i - at + (i === 0 && lead < 0 ? -lead * .5 : 0) : (docTops[i] - y) / H; if (Math.abs(d) > 1.1) return;
       const c = clamp(.5 - d / 2);           // 0 entering, .5 centred, 1 leaving
       if (wide) { fig.style.transform = `perspective(1500px) translate3d(${d * 26}vw,0,0) rotateY(${d * -42 + (sx - .5) * 7}deg) rotateZ(${d * 5}deg) skewX(${vel * -3.2}deg) scale(${1 - Math.abs(d) * .16})`; txt.style.transform = `translate3d(${d * 52}vw,0,0)`; }
       else fig.style.transform = `perspective(1000px) translateY(${d * 34}px) rotateX(${clamp(d, -1, 1) * 16}deg)`;
-      if (i === 0) { let done = 0; blocks.forEach((k, n) => { const z = smooth(c, .18 + n * .035, .3 + n * .035); if (z > .5) done++; k.style.transform = `scale(${z},${z * (1 + Math.sin(z * Math.PI) * .7)})`; }); $('#pct').textContent = done + (done === 1 ? ' month' : ' months'); }
-      if (i === 1) { const v = Math.sin(t * .8) * 8; $('#st1').style.transform = `scaleX(${clamp(mix(.4, 1, c) + v * .006, .4, 1)})`; $('#st2').style.transform = `translateX(${d * -12}vw) scaleX(${clamp(mix(1, .4, c) - v * .006, .4, 1)})`; }
-      if (i === 2) { const g = clamp(smooth(c, .04, .62) * .9 + Math.sin(t) * .008 + .01), P = route.getPointAtLength(g * len), Q = route.getPointAtLength(Math.min(len, g * len + 6)); route.style.strokeDashoffset = len * (1 - g); plane.setAttribute('transform', `translate(${P.x} ${P.y}) rotate(${Math.atan2(Q.y - P.y, Q.x - P.x) * 57.3 + Math.sin(t * 2) * 3}) scale(2.1)`); }
-      if (i === 3) { const v = smooth(c, .08, .48); $('#km').textContent = Math.round(v * 40075).toLocaleString('en') + ' km'; mer.forEach((m, n) => m.setAttribute('rx', Math.abs(Math.cos(n * Math.PI / 6 + t * .16 + c * 2.4)) * 196)); }
+      if (id === 'fin') { let done = 0; blocks.forEach((k, n) => { const z = smooth(c, .18 + n * .035, .3 + n * .035); if (z > .5) done++; k.style.transform = `scale(${z},${z * (1 + Math.sin(z * Math.PI) * .7)})`; }); $('#pct').textContent = done + (done === 1 ? ' month' : ' months'); }
+      if (id === 'typ') { const v = Math.sin(t * .8) * 8; $('#st1').style.transform = `scaleX(${clamp(mix(.4, 1, c) + v * .006, .4, 1)})`; $('#st2').style.transform = `translateX(${d * -12}vw) scaleX(${clamp(mix(1, .4, c) - v * .006, .4, 1)})`; }
+      if (id === 'god') { const g = clamp(smooth(c, .04, .62) * .9 + Math.sin(t) * .008 + .01), P = route.getPointAtLength(g * len), Q = route.getPointAtLength(Math.min(len, g * len + 6)); route.style.strokeDashoffset = len * (1 - g); plane.setAttribute('transform', `translate(${P.x} ${P.y}) rotate(${Math.atan2(Q.y - P.y, Q.x - P.x) * 57.3 + Math.sin(t * 2) * 3}) scale(2.1)`); }
+      if (id === 'ear') { const v = smooth(c, .08, .48); $('#km').textContent = Math.round(v * 40075).toLocaleString('en') + ' km'; mer.forEach((m, n) => m.setAttribute('rx', Math.abs(Math.cos(n * Math.PI / 6 + t * .16 + c * 2.4)) * 196)); }
     }); }
 
   { const b = box.layers, p = clamp((y - b.y) / (b.h - H)); if (y > b.y - H && y < b.y + b.h) {
