@@ -1,0 +1,9 @@
+# Code only: videos and pictures stay on this computer
+*.mp4
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.wav
+*.mp3
+.env

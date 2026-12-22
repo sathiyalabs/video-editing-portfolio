@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sathiya Narayanan, video editor</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,900&family=Instrument+Sans:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("wait")</script>
+</head>
+<body>
+<canvas id="ink" aria-hidden="true"></canvas>
+
+<main>
+<section class="hero" id="top" data-scene="hero">
+  <div class="hero-in">
+    <h1 class="wave" aria-label="Raw clip in, finished video out"><span>Raw clip in,</span><span>finished</span><span>video out</span></h1>
+    <p>I’m Sathiya Narayanan. I edit short videos for creators and businesses. Drag across the clip to see what editing changes.</p>
+    <a class="btn" href="#start">Start a project</a>
+  </div>
+  <div class="stage" id="stage">
+    <canvas id="wipe" width="540" height="960"></canvas>
+    <video id="wipe-src" src="wipe.mp4" poster="wipe.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <i class="edge" aria-hidden="true"></i>
+    <b class="tag l">Before</b><b class="tag r">After</b>
+    <input id="wipe-in" type="range" min="0" max="100" value="50" step="1" aria-label="Move between the clip before and after editing">
+  </div>
+</section>
+
+<section class="who" id="who" data-scene="who">
+  <div class="stick">
+    <div class="fan" id="fan"><i></i><i></i><i></i><div class="face" id="face"></div></div>
+    <div class="bio"><h2 class="wave" id="name"></h2><p class="role" id="role"></p><p id="bio"></p><dl id="facts"></dl><p class="links" id="links"></p></div>
+  </div>
+</section>
+
+<section class="reel" id="reel" data-scene="reel">
+  <div class="stick">
+    <h2 class="behind" aria-label="Showreel"><span>Show</span><span>reel</span></h2>
+    <div class="screen"><video src="showreel.mp4" poster="showreel.jpg" muted loop playsinline preload="none" aria-label="Thirty-second showreel"></video><button class="snd" type="button">Play with sound</button></div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="stick"><div class="track">
+
+    <article class="panel fin" data-scene="fin">
+      <div class="prop" aria-hidden="true"><b id="pct">100%</b><i id="blocks"></i></div>
+      <figure class="tall"><video src="finance.mp4" poster="finance.jpg" muted loop playsinline preload="none" aria-label="Extract from a personal finance video"></video><button class="snd" type="button">Play with sound</button></figure>
+      <div class="txt"><h2>Ameer Insights</h2><p>A client video about personal finance. One person talking to camera became a story, with animated numbers, chapters and captions that pick out the key words.</p><small>17 seconds from a video of about two and a half minutes</small></div>
+    </article>
+
+    <article class="panel typ" data-scene="typ">
+      <div class="prop" aria-hidden="true"><b id="st1">Stretch</b><b id="st2">Stretch</b></div>
+      <figure class="four3"><video src="type.mp4" poster="type.jpg" muted loop playsinline preload="none" aria-label="Typography animation"></video></figure>
+      <div class="txt"><h2>Aasamalli</h2><p>Lettering that moves like the music. Stretched type, 3D light and hand-drawn textures, with a new colour for every scene.</p><small>Fan-made piece. Silent here because the song belongs to its owners.</small></div>
+    </article>
+
+    <article class="panel god" data-scene="god">
+      <svg class="prop" id="sky" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path id="route" d="M-80 740C160 620 240 250 520 300S800 750 1110 700 1400 470 1470 240 1600 90 1720 80" fill="none"/><g id="plane"><path d="M0-15 74 0 0 15 14 0z" fill="#dff3e4"/><path d="M0-15 74 0 14 0z" fill="#8fd1a8"/><path d="M14 0 74 0 6 24z" fill="#5fae80"/></g></svg>
+      <figure class="tall"><video src="plan.mp4" poster="plan.jpg" muted loop playsinline preload="none" aria-label="God's Plan collage edit"></video></figure>
+      <div class="txt"><h2>God’s Plan</h2><p>A cut-paper collage edit. Banknotes, torn edges and a paper plane that carries the camera from one scene to the next.</p><small>Fan-made edit, not commissioned. Footage belongs to its owners, so it plays without sound.</small></div>
+    </article>
+
+    <article class="panel ear" data-scene="ear">
+      <div class="prop" aria-hidden="true"><svg id="globe" viewBox="-200 -200 400 400"><circle r="196"/><g></g></svg><b id="km">0 km</b></div>
+      <figure class="wide"><video src="explainer.mp4" poster="explainer.jpg" muted loop playsinline preload="none" aria-label="Animated explainer about walking around the Earth"></video><button class="snd" type="button">Play with sound</button></figure>
+      <div class="txt"><h2>Around the Earth on foot</h2><p>The opening of an animated explainer. Character, map, charts, music and sound effects, all made for this video.</p><small>Original project. Music and effects only.</small></div>
+    </article>
+
+  </div></div>
+</section>
+
+<section class="do" id="do" data-scene="do">
+  <h2>What I can do for you</h2>
+  <ul id="skills">
+    <li><h3>Short edits</h3><p>Reels, Shorts and TikToks with a strong first three seconds</p><video src="sk-short.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></li>
+    <li><h3>Talking videos</h3><p>Pauses removed, captions added, key points shown on screen</p><video src="sk-talk.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></li>
+    <li><h3>Motion graphics</h3><p>Cut-outs, titles and transitions timed to the music</p><video src="sk-motion.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></li>
+    <li><h3>Moving type</h3><p>Lettering and lyric-style animation, one word at a time</p><video src="sk-type.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></li>
+    <li><h3>Explainers</h3><p>Characters, maps and charts that make an idea clear</p><video src="sk-explain.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></li>
+  </ul>
+</section>
+
+<section class="layers" id="layers" data-scene="lay">
+  <div class="stick">
+    <div class="say"><h2>One frame, five layers</h2>
+      <ol id="names"><li><b>Your footage</b> trimmed to the best moments</li><li><b>Colour</b> for depth and mood</li><li><b>Graphics</b> that point to what matters</li><li><b>Captions</b> people can follow on mute</li><li><b>Sound</b> balanced, with effects on the beat</li></ol></div>
+    <div class="scene3d" aria-hidden="true"><div class="deck" id="deck">
+      <div class="ly"><img src="layer-raw.jpg" alt=""></div>
+      <div class="ly"><img src="layer-grade.jpg" alt=""></div>
+      <div class="ly gfx"><svg viewBox="0 0 540 960"><path d="M60 170V110H120M420 110H480V170M480 640V700H420M120 700H60V640" fill="none"/><circle cx="350" cy="560" r="118" fill="none"/><path d="M350 420v-46m-14 14 14-14 14 14" fill="none"/></svg></div>
+      <div class="ly cap"><span><b>10K</b> in US</span></div>
+      <div class="ly aud"><i id="bars"></i></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="start" id="start" data-scene="end">
+  <h2 class="wave" aria-label="Send me your clip"><span>Send me</span><span>your clip</span></h2>
+  <div class="cols">
+    <div class="how"><p>Send your footage and one video you like. We agree the price and date, I send a first cut, and you tell me what to change before you get the final files.</p>
+      <p>I use AI tools for some of the work, such as generated scenes and animation. If you want only your own footage, tell me and that is what you will get.</p></div>
+    <div class="ask"><pre id="brief">1. What is the video about?
+2. Where will you post it?
+3. How long is your footage, and how long should the final video be?
+4. A link to a video whose style you like:
+5. When do you need it?</pre>
+      <button class="btn" id="copy" type="button">Copy the questions</button><p class="hint" id="hint">Fill in your answers and reply wherever you got this link.</p></div>
+  </div>
+</section>
+</main>
+
+<nav class="hud" aria-label="Sections"><div class="clips" id="clips"></div><i class="head" id="head" aria-hidden="true"></i><time id="tc" aria-hidden="true">00:00:00</time></nav>
+<script src="me.js"></script>
+<script src="site.js" onerror="document.documentElement.classList.remove('wait')"></script>
+</body>
+</html>
